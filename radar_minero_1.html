@@ -12,7 +12,7 @@
   --roca-900:#14191f; --roca-800:#1b2229; --roca-700:#232c35; --roca-600:#2b3742;
   --linea:#32404c; --texto:#e6ebef; --tenue:#8fa1b0;
   --cobre:#c9722f; --patina:#35a08e; --azufre:#e8c33b; --acero:#7e8ca0; --mineral:#6e8fa8;
-  --alerta:#d2543f; --estatal:#9080b4;
+  --alerta:#d2543f; --estatal:#9080b4; --remoto:#5aa7d6;
   --display:'Archivo',system-ui,sans-serif;
   --body:'IBM Plex Sans',system-ui,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,monospace;
@@ -34,8 +34,8 @@ button{font-family:inherit}
 .contadores{display:flex;flex-wrap:wrap;gap:26px;margin-top:22px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--tenue)}
 .contadores b{display:block;font-size:24px;color:var(--texto);letter-spacing:-.02em;font-weight:600}
 .contadores b.urg{color:var(--alerta)}
-.sello{margin-top:18px;font-family:var(--mono);font-size:11.5px;color:var(--tenue);letter-spacing:.05em;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.pulso{width:8px;height:8px;border-radius:50%;background:var(--patina);box-shadow:0 0 0 0 rgba(53,160,142,.6);animation:late 2.4s infinite}
+.sello{margin-top:18px;font-family:var(--mono);font-size:11.5px;color:var(--tenue);letter-spacing:.05em;display:flex;align-items:baseline;gap:9px}
+.pulso{flex:none;width:8px;height:8px;border-radius:50%;background:var(--patina);box-shadow:0 0 0 0 rgba(53,160,142,.6);animation:late 2.4s infinite}
 @keyframes late{0%{box-shadow:0 0 0 0 rgba(53,160,142,.55)}70%{box-shadow:0 0 0 9px rgba(53,160,142,0)}100%{box-shadow:0 0 0 0 rgba(53,160,142,0)}}
 
 /* secciones */
@@ -158,6 +158,11 @@ button{font-family:inherit}
 .tabla td{padding:9px 10px;border-bottom:1px solid var(--roca-700);vertical-align:middle}
 .tabla tr:hover td{background:var(--roca-800)}
 .tabla select{background:var(--roca-900);color:var(--texto);border:1px solid var(--linea);border-radius:3px;padding:5px 7px;font-family:var(--mono);font-size:11px}
+.etiqueta.modo{border-color:var(--remoto);color:var(--remoto)}
+.aviso-datos{margin:0 0 16px;padding:12px 16px;border:1px solid var(--alerta);border-left-width:4px;border-radius:3px;font-size:14px}
+.aviso-datos p{margin:0}
+.aviso-datos p+p{margin-top:8px}
+.aviso-datos code{font-family:var(--mono);color:var(--cobre)}
 .vacio{padding:26px;text-align:center;color:var(--tenue);border:1px dashed var(--linea);border-radius:3px}
 .form-seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-bottom:16px}
 .form-seg input{background:var(--roca-900);border:1px solid var(--linea);color:var(--texto);padding:10px 12px;border-radius:3px;font-family:var(--body);font-size:14px}
@@ -193,8 +198,9 @@ button{font-family:inherit}
     <div><b id="cVigentes">—</b> ofertas vigentes</div>
     <div><b id="cUrgentes" class="urg">—</b> cierran esta semana</div>
     <div><b id="cPracticas">—</b> prácticas y programas</div>
-    <div><b id="cOficiales">—</b> en portales oficiales</div>
-    <div><b id="cEstado">—</b> convocatorias del Estado</div>
+    <div><b id="cOficiales">—</b> portales oficiales</div>
+    <div><b id="cRemoto">—</b> remotas o híbridas</div>
+    <div><b id="cEstado">—</b> del Estado</div>
     <div><b id="cEmpresas">0</b> empresas del sector</div>
   </div>
   <div class="sello"><span class="pulso" aria-hidden="true"></span><span id="selloTexto">cargando ofertas…</span></div>
@@ -205,14 +211,16 @@ button{font-family:inherit}
   <div class="rotulo">
     <span class="codigo">01</span>
     <h2>Ofertas vigentes</h2>
-    <span class="nota">Ordenadas por encaje con tu <code style="font-family:var(--mono)">perfil.json</code>. Postular abre el formulario donde subes tu CV. Las convocatorias del Estado están en su propia pestaña, aparte del sector.</span>
+    <span class="nota">Ordenadas por encaje con tu <code style="font-family:var(--mono)">perfil.json</code>. Postular abre el formulario donde subes tu CV. Las convocatorias del Estado y los trabajos remotos de otros rubros están en su propia pestaña, aparte del sector.</span>
   </div>
+
+  <div id="avisoDatos" class="aviso-datos" role="status" style="display:none"></div>
 
   <div id="sinDatos" style="display:none">
     <div class="vacio" style="text-align:left;padding:22px 24px">
       <p style="margin:0 0 10px;font-family:var(--display);font-size:17px;color:var(--texto)">Todavía no hay ofertas descargadas</p>
-      <p style="margin:0 0 12px">La descarga corre sola cada mañana a las 7:30. Si quieres una ahora mismo, haz doble clic en <code style="font-family:var(--mono);color:var(--cobre)">Actualizar ofertas.bat</code> (está en esta misma carpeta) y espera a que termine. Luego recarga esta página con F5.</p>
-      <p style="margin:0;font-size:13px">Tarda entre dos y cuatro minutos: consulta Computrabajo, Bumeran, El Paisano, LinkedIn y los portales oficiales de las empresas, y lee la fecha de cierre de cada aviso.</p>
+      <p style="margin:0 0 12px">Si dejaste programada la tarea en Windows, la descarga corre sola cada mañana. Si quieres una ahora mismo, haz doble clic en <code style="font-family:var(--mono);color:var(--cobre)">Actualizar ofertas.bat</code> (está en esta misma carpeta) y espera a que termine. Luego recarga esta página con F5.</p>
+      <p style="margin:0;font-size:13px">Tarda entre tres y ocho minutos: consulta Computrabajo, Bumeran, LinkedIn, Empleos Minería, PeruTrabajos, El Paisano y los portales oficiales de las empresas, y lee la fecha de cierre de cada aviso.</p>
     </div>
   </div>
 
@@ -222,6 +230,11 @@ button{font-family:inherit}
       <input id="oBuscar" class="campo" type="text" placeholder="Filtrar por puesto o empresa: soldador, practicante, planillas…" autocomplete="off">
       <select id="oRegion" aria-label="Región"></select>
       <select id="oFuente" aria-label="Fuente"></select>
+      <select id="oModo" aria-label="Modalidad">
+        <option value="">Toda modalidad</option>
+        <option value="Remoto">Remoto</option>
+        <option value="Híbrido">Híbrido</option>
+      </select>
       <select id="oPlazo" aria-label="Plazo">
         <option value="0">Cualquier plazo</option>
         <option value="3">Cierran en 3 días o menos</option>
@@ -311,7 +324,7 @@ button{font-family:inherit}
 </section>
 
 <footer class="pie">
-  Las ofertas vienen de Computrabajo, Bumeran, El Paisano, LinkedIn y los portales oficiales de las propias empresas (Southern, Poderosa, Antapaccay, Aenza, Luz del Sur y otros). La fecha de cierre marcada como <em>confirmada</em> es la que publica el portal; la <em>estimada</em> asume la vigencia habitual de 30 días desde la publicación; los portales oficiales no publican plazo, sus vacantes siguen abiertas mientras aparezcan ahí. Ninguna postulación se envía desde aquí: confirma requisitos, régimen y cierre en el aviso original. La lista se refresca sola cada mañana; para forzarla, ejecuta <code style="font-family:var(--mono)">Actualizar ofertas.bat</code>.
+  Las ofertas vienen de Computrabajo, Bumeran, LinkedIn, Empleos Minería, PeruTrabajos, El Paisano y los portales oficiales de las propias empresas (Buenaventura, Antamina, Cerro Verde, Southern, Chinalco, Poderosa, Horizonte, Aenza, Luz del Sur y otros). La fecha de cierre marcada como <em>confirmada</em> es la que publica el portal; la <em>estimada</em> asume la vigencia habitual de 30 días desde la publicación; los portales oficiales no publican plazo, sus vacantes siguen abiertas mientras aparezcan ahí. Ninguna postulación se envía desde aquí: confirma requisitos, régimen y cierre en el aviso original. La lista se refresca sola cada mañana; para forzarla, ejecuta <code style="font-family:var(--mono)">Actualizar ofertas.bat</code>.
 </footer>
 </div>
 
@@ -405,13 +418,16 @@ const EMPRESAS = [
   {n:'Volcan Compañía Minera', cat:'minera', slug:'volcan', tags:['polimetálica','Junín','Pasco'], d:'Unidades en la sierra central.'},
   {n:'Glencore Antapaccay', cat:'minera', slug:'antapaccay', tags:['cobre','Cusco','Espinar'], d:'Operación cuprífera del grupo Glencore.'},
   {n:'Hudbay Perú — Constancia', cat:'minera', slug:'hudbay', tags:['cobre','Cusco'], d:'Operación en Chumbivilcas.'},
-  {n:'Minera Chinalco Perú', cat:'minera', slug:'chinalco', tags:['cobre','Junín','Toromocho'], d:'Mina Toromocho en Morococha.'},
+  {n:'Minera Chinalco Perú', cat:'minera', slug:'chinalco', portal:'https://minerachinalco.hiringroom.com/jobs', tags:['cobre','Junín','Toromocho'], d:'Mina Toromocho en Morococha.'},
   {n:'Minera Yanacocha', cat:'minera', slug:'yanacocha', tags:['oro','Cajamarca'], d:'Operación aurífera y proyecto Sulfuros.'},
   {n:'Gold Fields — Cerro Corona', cat:'minera', slug:'gold-fields', tags:['oro','cobre','Cajamarca'], d:'Operación en Hualgayoc.'},
   {n:'Hochschild Mining', cat:'minera', slug:'hochschild', tags:['plata','Ayacucho','Arequipa'], d:'Unidades Inmaculada y Pallancata.'},
   {n:'Shougang Hierro Perú', cat:'minera', slug:'shougang', tags:['hierro','Ica','Marcona'], d:'Único productor de hierro del país.'},
-  {n:'Consorcio Minero Horizonte', cat:'minera', slug:'consorcio-minero-horizonte', tags:['oro','La Libertad'], d:'Minería subterránea de oro en Pataz.'},
+  {n:'Consorcio Minero Horizonte', cat:'minera', slug:'consorcio-minero-horizonte', portal:'https://cmh.hiringroom.com/jobs', tags:['oro','La Libertad'], d:'Minería subterránea de oro en Pataz.'},
   {n:'MARSA', cat:'minera', slug:'marsa', tags:['oro','La Libertad'], d:'Minera Aurífera Retamas, operación subterránea.'},
+  {n:'Pan American Silver Perú', cat:'minera', slug:'pan-american-silver', portal:'https://panamericansilver.hiringroom.com/jobs', tags:['oro','plata','Cajamarca','Pasco'], d:'Unidades Shahuindo y Huaron.'},
+  {n:'La Arena', cat:'minera', slug:'la-arena', portal:'https://laarena.hiringroom.com/portal/jobs', tags:['oro','La Libertad'], d:'Operación aurífera en Huamachuco.'},
+  {n:'Lumina Copper', cat:'minera', slug:'lumina-copper', portal:'https://luminacopper.hiringroom.com/jobs', tags:['cobre','Cajamarca'], d:'Proyecto El Galeno.'},
   {n:'Alpayana', cat:'minera', slug:'alpayana', tags:['polimetálica','Junín'], d:'Unidades Morococha y Casapalca.'},
 
   {n:'STRACON', cat:'contratista', slug:'stracon', tags:['contrato minero integral'], d:'Operación y mantenimiento de minas para terceros.'},
@@ -434,6 +450,8 @@ const EMPRESAS = [
   {n:'Bureau Veritas Perú', cat:'contratista', slug:'bureau-veritas', tags:['laboratorio','certificación'], d:'Ensayos, inspección y certificación.'},
   {n:'Ransa', cat:'contratista', slug:'ransa', tags:['logística','almacenes'], d:'Operador logístico con almacenes en unidades mineras.'},
   {n:'Unimaq', cat:'contratista', slug:'unimaq', tags:['equipos','Ferreycorp'], d:'Maquinaria ligera para minería y construcción.'},
+  {n:'HV Contratistas (SalfaCorp)', cat:'contratista', slug:'hv-contratistas', portal:'https://hvcontratistas.hiringroom.com/jobs', tags:['montaje','construcción'], d:'Ingeniería, montaje y construcción para minería.'},
+  {n:'Tecsur', cat:'contratista', slug:'tecsur', portal:'https://tecsur.hiringroom.com/jobs', tags:['eléctrica','obras'], d:'Obras y mantenimiento eléctrico.'},
   {n:'Servosa', cat:'contratista', slug:'servosa', tags:['transporte','minería'], d:'Transporte de carga y personal para operaciones mineras.'},
 
   {n:'Repsol Perú', cat:'energia', slug:'repsol', portal:'https://www.repsol.com/es/empleo/index.cshtml', tags:['petróleo','La Pampilla','Lote 57'], d:'Exploración y producción, refino y estaciones de servicio.'},
@@ -468,7 +486,9 @@ const PERFILES = [
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slugify = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const gsearch = q => 'https://www.google.com/search?q='+encodeURIComponent(q);
-const hoy = () => new Date().toISOString().slice(0,10);
+// fecha local: con toISOString (UTC) en Perú ya era "mañana" desde las 7 p. m.
+const hoy = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const diasEntre = (desde,hasta) => Math.round((Date.parse(hasta)-Date.parse(desde))/864e5);
 const sinTildes = s => String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','set','oct','nov','dic'];
 function fechaCorta(iso){
@@ -489,7 +509,14 @@ const nivelUrgencia = d => (d===null||d===undefined) ? 3 : (d<=3 ? 0 : (d<=7 ? 1
 
 /* ============ 01 OFERTAS EN VIVO ============ */
 const DATOS = (typeof window.OFERTAS !== 'undefined' && window.OFERTAS) ? window.OFERTAS : null;
-const OFS = DATOS ? (DATOS.ofertas||[]) : [];
+// Los días que faltan se cuentan contra la fecha de HOY, no la de la descarga:
+// si la actualización se atrasa, un aviso vencido no puede decir "cierra hoy".
+const TODAS = DATOS ? (DATOS.ofertas||[]) : [];
+TODAS.forEach(o=>{ if(o.cierra) o.dias = diasEntre(hoy(), o.cierra); });
+const OFS = TODAS.filter(o=>!(o.dias<0));
+const ANTIGUEDAD = DATOS ? diasEntre(String(DATOS.actualizado).slice(0,10), hoy()) : 0;
+// el plazo ya sale en grande en la tarjeta y el del archivo puede estar viejo
+const motivosDe = o => (o.motivos||[]).filter(m=>!/^cierra (en|esta)/.test(m));
 
 const CAT_OFERTA = {
   todas:      {nom:'Todo el sector',            color:'var(--texto)'},
@@ -498,27 +525,39 @@ const CAT_OFERTA = {
   contratista:{nom:'Contratistas mineras',      color:'var(--mineral)'},
   energia:    {nom:'Hidrocarburos y energía',   color:'var(--patina)'},
   oficial:    {nom:'Portales oficiales',        color:'var(--acero)'},
+  remoto:     {nom:'Remoto o híbrido',          color:'var(--remoto)'},
   estado:     {nom:'Convocatorias del Estado',  color:'var(--estatal)'}
 };
-// 'estado' vive aparte: no entra en "Todo el sector" ni en las demás pestañas
+// 'estado' vive aparte: no entra en "Todo el sector" ni en las demás pestañas,
+// y lo remoto de otros rubros (externo) sólo aparece en "Remoto o híbrido"
 const esEstatal = o => (o.cats||[]).includes('estado');
+const esDelSector = o => !esEstatal(o) && !o.externo;
 
 let catOferta='todas', mostradas=0;
 const PASO=24;
 
 const ofertasFiltradas = () => {
-  const txt = sinTildes(document.getElementById('oBuscar').value.trim());
+  // cada palabra por separado y sin la "s" final: "asistentes arequipa" encuentra
+  // "Asistente Administrativo" en Arequipa
+  const palabras = sinTildes(document.getElementById('oBuscar').value.trim())
+    .split(/[^a-z0-9]+/).filter(Boolean).map(w=>w.length>4 ? w.replace(/s$/,'') : w);
   const reg = document.getElementById('oRegion').value;
   const fue = document.getElementById('oFuente').value;
+  const modo = document.getElementById('oModo').value;
   const plazo = parseInt(document.getElementById('oPlazo').value,10);
   const orden = document.getElementById('oOrden').value;
 
   let l = OFS.filter(o=>{
-    if(catOferta==='todas' ? esEstatal(o) : !(o.cats||[]).includes(catOferta)) return false;
+    if(catOferta==='todas' ? !esDelSector(o) : !(o.cats||[]).includes(catOferta)) return false;
+    if(modo && o.modalidad!==modo) return false;
     if(reg && o.region!==reg) return false;
     if(fue && o.fuente!==fue) return false;
     if(plazo && !(o.dias!==null && o.dias!==undefined && o.dias<=plazo)) return false;
-    if(txt && !sinTildes(`${o.puesto} ${o.empresa} ${o.ubicacion}`).includes(txt)) return false;
+    if(palabras.length){
+      const donde = ' '+sinTildes(`${o.puesto} ${o.empresa} ${o.ubicacion} ${o.region} ${o.modalidad||''}`).replace(/[^a-z0-9]+/g,' ')+' ';
+      // las cortas, enteras: "ica" no debe saltar dentro de "Huancavelica"
+      if(!palabras.every(w=>donde.includes(w.length<4 ? ` ${w} ` : w))) return false;
+    }
     return true;
   });
   if(orden==='nuevo') l.sort((a,b)=>String(b.publicado||'').localeCompare(String(a.publicado||'')));
@@ -530,7 +569,7 @@ const ofertasFiltradas = () => {
 };
 
 function pintarTabsOfertas(){
-  const cuenta = k => k==='todas' ? OFS.filter(o=>!esEstatal(o)).length
+  const cuenta = k => k==='todas' ? OFS.filter(esDelSector).length
                                   : OFS.filter(o=>(o.cats||[]).includes(k)).length;
   document.getElementById('tabsOfertas').innerHTML = Object.keys(CAT_OFERTA).map(k=>`
     <button class="tab" data-c="${k}" aria-pressed="${k===catOferta}">
@@ -550,14 +589,16 @@ function tarjetaOferta(o){
     o.sueldo ? esc(o.sueldo) : '',
     o.fuente ? esc(o.fuente) : ''
   ].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
-  const etiquetas = (o.cats||[]).filter(c=>CAT_OFERTA[c]&&c!=='oficial').map(c=>`<span class="etiqueta">${CAT_OFERTA[c].nom}</span>`).join('');
+  const etiquetas = (o.modalidad ? `<span class="etiqueta modo">${esc(o.modalidad)}</span>` : '')
+    + (o.externo ? '<span class="etiqueta">Otro rubro</span>' : '')
+    + (o.cats||[]).filter(c=>CAT_OFERTA[c]&&c!=='oficial'&&c!=='remoto').map(c=>`<span class="etiqueta">${CAT_OFERTA[c].nom}</span>`).join('');
   return `
   <article class="oferta u${u}${esEstatal(o)?' estatal':''}">
     <h3>${esc(o.puesto)}</h3>
     <span class="plazo">${textoPlazo(o)}</span>
     <p class="quien"><b>${esc(o.empresa||'Empresa no indicada')}</b>${o.ubicacion?' · '+esc(o.ubicacion):''}</p>
     <div class="cronologia">${cronologia}</div>
-    ${o.puntaje>=25?`<p class="encaje" title="${esc((o.motivos||[]).join(' · '))}">Encaje ${o.puntaje}/100 — ${esc((o.motivos||[]).slice(0,3).join(' · '))}</p>`:''}
+    ${o.puntaje>=25?`<p class="encaje" title="${esc(motivosDe(o).join(' · '))}">Encaje ${o.puntaje}/100 — ${esc(motivosDe(o).slice(0,3).join(' · '))}</p>`:''}
     ${o.resumen?`<p class="extracto">${esc(o.resumen)}</p>`:''}
     <div class="acciones">
       <a class="postular" href="${esc(o.postular||o.url)}" target="_blank" rel="noopener">Postular · subir CV →</a>
@@ -589,12 +630,27 @@ function pintarOfertas(){
   document.getElementById('btnMas').style.display = (mostradas < l.length) ? '' : 'none';
 }
 
+function pintarAviso(){
+  const partes = [];
+  if(ANTIGUEDAD>=2){
+    const vencidas = TODAS.length-OFS.length;
+    partes.push(`<b>Estos datos tienen ${ANTIGUEDAD} días.</b> ${vencidas?`Se ocultaron ${vencidas} avisos que ya vencieron, y los que quedan pueden haberse cerrado. `:''}Haz doble clic en <code>Actualizar ofertas.bat</code> y luego pulsa F5.`);
+  }
+  const conNota = ((DATOS&&DATOS.fuentes)||[]).filter(f=>f.nota);
+  if(conNota.length) partes.push(`<b>Portales con problemas en la última descarga:</b> ${conNota.map(f=>`${esc(f.nombre)} ${esc(f.nota)}`+(f.n&&f.nota==='no respondió'?` (se muestran ${f.n} avisos de días anteriores)`:'')).join('; ')}.`);
+  const el = document.getElementById('avisoDatos');
+  el.innerHTML = partes.map(p=>`<p>${p}</p>`).join('');
+  el.style.display = partes.length ? '' : 'none';
+  if(partes.length) document.querySelector('.pulso').style.background = 'var(--alerta)';
+}
+
 function arrancarOfertas(){
-  if(!OFS.length){
+  pintarAviso();
+  if(!TODAS.length){
     document.getElementById('sinDatos').style.display='';
     document.getElementById('selloTexto').textContent = 'sin datos — ejecuta Actualizar ofertas.bat';
     document.querySelector('.pulso').style.background = 'var(--alerta)';
-    ['cVigentes','cUrgentes','cPracticas','cOficiales','cEstado'].forEach(id=>document.getElementById(id).textContent='0');
+    ['cVigentes','cUrgentes','cPracticas','cOficiales','cRemoto','cEstado'].forEach(id=>document.getElementById(id).textContent='0');
     return;
   }
   document.getElementById('tableroOfertas').style.display='';
@@ -609,18 +665,19 @@ function arrancarOfertas(){
     '<option value="">Todas las fuentes</option>' +
     fuentes.map(f=>`<option value="${esc(f)}">${esc(f)}</option>`).join('');
 
-  const sector = OFS.filter(o=>!esEstatal(o));
+  const sector = OFS.filter(esDelSector);
   document.getElementById('cVigentes').textContent = sector.length;
   document.getElementById('cUrgentes').textContent = sector.filter(o=>o.dias!==null&&o.dias!==undefined&&o.dias<=7).length;
   document.getElementById('cPracticas').textContent = OFS.filter(o=>(o.cats||[]).includes('practicas')).length;
-  document.getElementById('cOficiales').textContent = OFS.filter(o=>o.oficial).length;
+  document.getElementById('cOficiales').textContent = OFS.filter(o=>(o.cats||[]).includes('oficial')).length;
+  document.getElementById('cRemoto').textContent = OFS.filter(o=>o.modalidad).length;
   document.getElementById('cEstado').textContent = OFS.filter(esEstatal).length;
   const detalle = fuentes.map(f=>`${f} ${OFS.filter(o=>o.fuente===f).length}`).join(' · ');
   const orden = sector.some(o=>o.puntaje>0) ? ' · ordenadas por tu perfil.json' : '';
   document.getElementById('selloTexto').textContent =
-    `datos del ${DATOS.actualizado} · ${detalle}${orden} · se actualiza solo cada mañana`;
+    `datos del ${DATOS.actualizado} · ${detalle}${orden}`;
 
-  ['oBuscar','oRegion','oFuente','oPlazo','oOrden'].forEach(id=>{
+  ['oBuscar','oRegion','oFuente','oModo','oPlazo','oOrden'].forEach(id=>{
     const el=document.getElementById(id);
     el.addEventListener(id==='oBuscar'?'input':'change',()=>{ mostradas=0; pintarOfertas(); });
   });
@@ -738,6 +795,7 @@ function pintarEmpresas(){
     catOferta='todas'; mostradas=0;
     document.getElementById('oBuscar').value = b.dataset.ver;
     document.getElementById('oRegion').value = '';
+    document.getElementById('oModo').value = '';
     document.getElementById('oPlazo').value = '0';
     pintarTabsOfertas(); pintarOfertas();
     document.getElementById('tableroOfertas').scrollIntoView({behavior:'smooth',block:'start'});

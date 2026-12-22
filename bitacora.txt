@@ -79,3 +79,4 @@
 2026-10-21 07:43  OK - 799 del sector + 1040 del Estado (1308 con cierre confirmado, 61 de portales oficiales) | Computrabajo:700, Bumeran:140, LinkedIn:285, Portal oficial:71, El Paisano:3440
 2026-10-22 11:21  OK - 820 del sector + 1086 del Estado (1368 con cierre confirmado, 65 de portales oficiales) | Computrabajo:700, Bumeran:140, LinkedIn:285, Portal oficial:77, El Paisano:2967
 2026-10-23 10:21  OK - 813 del sector + 971 del Estado (1251 con cierre confirmado, 66 de portales oficiales) | Computrabajo:700, Bumeran:140, LinkedIn:280, Portal oficial:78, El Paisano:2967
+2026-12-22 10:15  OK - 4429 del sector + 527 del Estado + 226 remotas de otros rubros (3815 con cierre confirmado, 172 de portales oficiales) | Computrabajo:1938, Bumeran:2071, LinkedIn:717, Portal oficial:280, Empleos Minería:937, PeruTrabajos:537, El Paisano:2951
