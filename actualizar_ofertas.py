@@ -417,8 +417,10 @@ def modalidad_de(of):
         return declarada if declarada == "Híbrido" else ""
     if declarada == "Remoto" or menciona(REMOTO, titulo, en_titulo=True) \
             or menciona(REMOTO, texto) or menciona(REMOTO_CLARO, f"{titulo} . {texto}", claro=True):
-        # el portal dice "remoto" pero el texto pide ir algunos días
-        return "Híbrido" if menciona(r"\bpresencial(?:es)?\b", texto) else "Remoto"
+        # el portal dice "remoto" pero el título o el texto piden ir algunos días
+        presencial = r"\bpresencial(?:es)?\b"
+        va_unos_dias = menciona(presencial, titulo, en_titulo=True) or menciona(presencial, texto)
+        return "Híbrido" if va_unos_dias else "Remoto"
     return ""
 
 
