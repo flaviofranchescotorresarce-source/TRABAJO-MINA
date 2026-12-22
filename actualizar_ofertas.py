@@ -1559,10 +1559,12 @@ def main():
     destino = os.path.join(AQUI, "ofertas.js")
     # se escribe aparte y se reemplaza al final: un corte a mitad de camino no
     # deja la página sin datos
+    # algunos avisos vienen cortados a media letra o a medio emoji: basta uno para
+    # que otros programas rechacen el archivo entero, o para que no se pueda escribir
+    texto = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    texto = texto.encode("utf-8", "ignore").decode("utf-8").replace("\ufffd", "")
     with open(destino + ".tmp", "w", encoding="utf-8") as f:
-        f.write("window.OFERTAS = ")
-        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
-        f.write(";\n")
+        f.write(f"window.OFERTAS = {texto};\n")
     os.replace(destino + ".tmp", destino)
 
     con_cierre = sum(1 for o in ofertas if o.get("cierra_exacta"))
