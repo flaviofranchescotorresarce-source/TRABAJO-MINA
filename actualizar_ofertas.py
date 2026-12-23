@@ -48,8 +48,9 @@ try:
     CTX = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
 except Exception:
     CTX = ssl.create_default_context()
-    CTX.check_hostname = False
-    CTX.verify_mode = ssl.CERT_NONE
+    if os.name == "nt":     # Windows tras un proxy corporativo, sin truststore
+        CTX.check_hostname = False
+        CTX.verify_mode = ssl.CERT_NONE
 
 CHROME = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
           "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36")

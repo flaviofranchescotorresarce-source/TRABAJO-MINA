@@ -1,0 +1,68 @@
+# Cada mañana busca las ofertas y publica la app en GitHub Pages.
+# No guarda nada en el repositorio: la página ya publicada es la que recuerda
+# qué avisos se leyeron antes.
+name: Radar Minero
+
+on:
+  schedule:
+    - cron: "38 11 * * *"     # 6:38 a. m. en Perú
+  workflow_dispatch:          # botón "Run workflow": actualizar cuando quieras
+  push:
+    branches: [mainbkb]
+    paths: ["*.py", perfil.json, radar_minero_1.html, .github/workflows/radar.yml]
+  pull_request:               # prueba los cambios, sin publicar
+    paths: ["*.py", perfil.json, radar_minero_1.html, .github/workflows/radar.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: radar-${{ github.event_name == 'pull_request' && github.ref || 'publicar' }}
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      TZ: America/Lima
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Recuperar las ofertas ya publicadas
+        run: |
+          pagina="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
+          if curl -fsSL --max-time 60 "$pagina/ofertas.js" -o anteriores.js; then
+            cp anteriores.js ofertas.js
+          else
+            echo "Todavía no hay página publicada: se parte de las ofertas del repositorio."
+            cp ofertas.js anteriores.js
+          fi
+
+      - name: Buscar ofertas
+        run: python3 actualizar_ofertas.py
+
+      - name: Comprobar que estén bien
+        run: python3 revisar.py anteriores.js
+
+      - name: Armar la página
+        run: |
+          mkdir _site
+          cp radar_minero_1.html _site/index.html
+          cp ofertas.js _site/
+
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
+
+  publicar:
+    needs: buscar
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pagina.outputs.page_url }}
+    steps:
+      - id: pagina
+        uses: actions/deploy-pages@v4

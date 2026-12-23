@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radar Minero — vacantes activas en minería, energía y petróleo (Perú)</title>
+<meta name="robots" content="noindex">
+<script>if(location.protocol!=='file:') document.documentElement.classList.add('en-web');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -159,10 +161,15 @@ button{font-family:inherit}
 .tabla tr:hover td{background:var(--roca-800)}
 .tabla select{background:var(--roca-900);color:var(--texto);border:1px solid var(--linea);border-radius:3px;padding:5px 7px;font-family:var(--mono);font-size:11px}
 .etiqueta.modo{border-color:var(--remoto);color:var(--remoto)}
+/* textos que cambian entre el archivo de la PC y la página publicada */
+.solo-web,.en-web .solo-pc{display:none}
+.en-web .solo-web{display:inline}
 .aviso-datos{margin:0 0 16px;padding:12px 16px;border:1px solid var(--alerta);border-left-width:4px;border-radius:3px;font-size:14px}
 .aviso-datos p{margin:0}
 .aviso-datos p+p{margin-top:8px}
 .aviso-datos code{font-family:var(--mono);color:var(--cobre)}
+.vacio.en-linea{display:none}
+.en-web .vacio.en-linea{display:block}
 .vacio{padding:26px;text-align:center;color:var(--tenue);border:1px dashed var(--linea);border-radius:3px}
 .form-seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-bottom:16px}
 .form-seg input{background:var(--roca-900);border:1px solid var(--linea);color:var(--texto);padding:10px 12px;border-radius:3px;font-family:var(--body);font-size:14px}
@@ -217,7 +224,8 @@ button{font-family:inherit}
   <div id="avisoDatos" class="aviso-datos" role="status" style="display:none"></div>
 
   <div id="sinDatos" style="display:none">
-    <div class="vacio" style="text-align:left;padding:22px 24px">
+    <div class="vacio en-linea"><span class="solo-web">No se pudieron cargar las ofertas. Vuelve a intentarlo en unos minutos.</span></div>
+    <div class="vacio solo-pc" style="text-align:left;padding:22px 24px">
       <p style="margin:0 0 10px;font-family:var(--display);font-size:17px;color:var(--texto)">Todavía no hay ofertas descargadas</p>
       <p style="margin:0 0 12px">Si dejaste programada la tarea en Windows, la descarga corre sola cada mañana. Si quieres una ahora mismo, haz doble clic en <code style="font-family:var(--mono);color:var(--cobre)">Actualizar ofertas.bat</code> (está en esta misma carpeta) y espera a que termine. Luego recarga esta página con F5.</p>
       <p style="margin:0;font-size:13px">Tarda entre tres y ocho minutos: consulta Computrabajo, Bumeran, LinkedIn, Empleos Minería, PeruTrabajos, El Paisano y los portales oficiales de las empresas, y lee la fecha de cierre de cada aviso.</p>
@@ -324,7 +332,7 @@ button{font-family:inherit}
 </section>
 
 <footer class="pie">
-  Las ofertas vienen de Computrabajo, Bumeran, LinkedIn, Empleos Minería, PeruTrabajos, El Paisano y los portales oficiales de las propias empresas (Buenaventura, Antamina, Cerro Verde, Southern, Chinalco, Poderosa, Horizonte, Aenza, Luz del Sur y otros). La fecha de cierre marcada como <em>confirmada</em> es la que publica el portal; la <em>estimada</em> asume la vigencia habitual de 30 días desde la publicación; los portales oficiales no publican plazo, sus vacantes siguen abiertas mientras aparezcan ahí. Ninguna postulación se envía desde aquí: confirma requisitos, régimen y cierre en el aviso original. La lista se refresca sola cada mañana; para forzarla, ejecuta <code style="font-family:var(--mono)">Actualizar ofertas.bat</code>.
+  Las ofertas vienen de Computrabajo, Bumeran, LinkedIn, Empleos Minería, PeruTrabajos, El Paisano y los portales oficiales de las propias empresas (Buenaventura, Antamina, Cerro Verde, Southern, Chinalco, Poderosa, Horizonte, Aenza, Luz del Sur y otros). La fecha de cierre marcada como <em>confirmada</em> es la que publica el portal; la <em>estimada</em> asume la vigencia habitual de 30 días desde la publicación; los portales oficiales no publican plazo, sus vacantes siguen abiertas mientras aparezcan ahí. Ninguna postulación se envía desde aquí: confirma requisitos, régimen y cierre en el aviso original. La lista se refresca sola cada mañana<span class="solo-pc">; para forzarla, ejecuta <code style="font-family:var(--mono)">Actualizar ofertas.bat</code></span>.
 </footer>
 </div>
 
@@ -483,6 +491,7 @@ const PERFILES = [
 ];
 
 /* ============ UTILIDADES ============ */
+const EN_WEB = document.documentElement.classList.contains('en-web');
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slugify = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const gsearch = q => 'https://www.google.com/search?q='+encodeURIComponent(q);
@@ -634,7 +643,7 @@ function pintarAviso(){
   const partes = [];
   if(ANTIGUEDAD>=2){
     const vencidas = TODAS.length-OFS.length;
-    partes.push(`<b>Estos datos tienen ${ANTIGUEDAD} días.</b> ${vencidas?`Se ocultaron ${vencidas} avisos que ya vencieron, y los que quedan pueden haberse cerrado. `:''}Haz doble clic en <code>Actualizar ofertas.bat</code> y luego pulsa F5.`);
+    partes.push(`<b>Estos datos tienen ${ANTIGUEDAD} días.</b> ${vencidas?`Se ocultaron ${vencidas} avisos que ya vencieron, y los que quedan pueden haberse cerrado. `:''}${EN_WEB?'La actualización automática se atrasó.':'Haz doble clic en <code>Actualizar ofertas.bat</code> y luego pulsa F5.'}`);
   }
   const conNota = ((DATOS&&DATOS.fuentes)||[]).filter(f=>f.nota);
   if(conNota.length) partes.push(`<b>Portales con problemas en la última descarga:</b> ${conNota.map(f=>`${esc(f.nombre)} ${esc(f.nota)}`+(f.n&&f.nota==='no respondió'?` (se muestran ${f.n} avisos de días anteriores)`:'')).join('; ')}.`);
@@ -648,7 +657,7 @@ function arrancarOfertas(){
   pintarAviso();
   if(!TODAS.length){
     document.getElementById('sinDatos').style.display='';
-    document.getElementById('selloTexto').textContent = 'sin datos — ejecuta Actualizar ofertas.bat';
+    document.getElementById('selloTexto').textContent = EN_WEB ? 'sin datos' : 'sin datos — ejecuta Actualizar ofertas.bat';
     document.querySelector('.pulso').style.background = 'var(--alerta)';
     ['cVigentes','cUrgentes','cPracticas','cOficiales','cRemoto','cEstado'].forEach(id=>document.getElementById(id).textContent='0');
     return;
