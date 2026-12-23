@@ -1465,10 +1465,10 @@ DIAS_RESPALDO = 7       # un aviso que no se ve hace más de esto ya no es confi
 DIAS_SIN_NOVEDAD = 10   # un portal sin nada nuevo en este tiempo quedó congelado
 
 
-def leer_anteriores():
+def leer_anteriores(ruta=None):
     """Lo que se descargó la vez pasada."""
     try:
-        with open(os.path.join(AQUI, "ofertas.js"), encoding="utf-8") as f:
+        with open(ruta or os.path.join(AQUI, "ofertas.js"), encoding="utf-8") as f:
             texto = f.read()
         previo = json.loads(texto[texto.index("{"):texto.rindex("}") + 1])
     except Exception:

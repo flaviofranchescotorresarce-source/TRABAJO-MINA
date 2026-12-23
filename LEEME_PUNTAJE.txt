@@ -65,6 +65,13 @@ La primera descarga es la mas lenta. Las siguientes solo abren los avisos
 nuevos, porque recuerda los que ya leyo.
 
 
+LO MEJOR DEL DIA
+----------------
+destacadas.py abre los avisos de tu area y muestra los que cierran pronto, los
+nuevos y los que mejor encajan, y cuenta que requisitos se repiten mas. Lo usa
+el correo diario. Tambien puedes ejecutarlo tu: python destacadas.py
+
+
 SI UN PORTAL NO RESPONDE
 ------------------------
 Sus ofertas de los ultimos 7 dias se conservan y la pagina te avisa cual fallo,
