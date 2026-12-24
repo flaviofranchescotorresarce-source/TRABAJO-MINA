@@ -1580,6 +1580,8 @@ def main():
     print(f"  {flexibles} remotas o hibridas en total")
     print(f"  {con_cierre} con fecha de cierre confirmada por el portal")
     print(f"  {oficiales} en portales oficiales de las empresas")
+    if ERRORES:
+        print("  Fallas:" + detalle_errores().replace(" | errores:", ""))
     print(f"\nGuardado en {destino}")
     print("Abre radar_minero_1.html y pulsa F5.")
     registrar(f"OK - {sector} del sector + {estatales} del Estado + {externos} remotas de otros rubros "

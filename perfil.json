@@ -55,5 +55,6 @@
 
   "acepto_regimen_campamento": true,
   "incluir_remotos_de_otros_rubros": true,
+  "correo_diario": true,
   "solo_con_fecha_de_cierre": false
 }

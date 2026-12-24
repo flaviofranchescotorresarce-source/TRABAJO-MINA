@@ -1,4 +1,5 @@
-# Cada mañana busca las ofertas y publica la app en GitHub Pages.
+# Cada mañana busca las ofertas, publica la app en GitHub Pages y deja el resumen
+# del día en un issue: GitHub lo manda por correo al dueño del repositorio.
 # No guarda nada en el repositorio: la página ya publicada es la que recuerda
 # qué avisos se leyeron antes.
 name: Radar Minero
@@ -23,6 +24,8 @@ jobs:
   buscar:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    outputs:
+      correo: ${{ steps.correo.outputs.texto }}
     env:
       TZ: America/Lima
     steps:
@@ -50,6 +53,15 @@ jobs:
           cp radar_minero_1.html _site/index.html
           cp ofertas.js _site/
 
+      - name: Escribir el resumen del día
+        id: correo
+        if: github.event_name != 'push'
+        run: |
+          python3 correo.py anteriores.js > correo.md
+          fin="FIN_$(openssl rand -hex 8)"
+          { echo "texto<<$fin"; cat correo.md; echo "$fin"; } >> "$GITHUB_OUTPUT"
+          cat correo.md >> "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request'
 
@@ -66,3 +78,26 @@ jobs:
     steps:
       - id: pagina
         uses: actions/deploy-pages@v4
+
+  avisar:
+    needs: [buscar, publicar]
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && needs.buscar.outputs.correo != ''
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Mandar el correo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITULO: Ofertas del día para ti
+          TEXTO: ${{ needs.buscar.outputs.correo }}
+        run: |
+          printf '%s\n' "$TEXTO" > correo.md
+          numero=$(gh issue list --state open --limit 100 --json number,title \
+            --jq 'map(select(.title == env.TITULO))[0].number // empty')
+          if [ -n "$numero" ]; then
+            gh issue comment "$numero" --body-file correo.md
+          else
+            gh issue create --title "$TITULO" --body-file correo.md
+          fi

@@ -13,6 +13,12 @@ Se renueva sola cada mañana. Cada botón **Postular** abre el aviso original.
 Edita [`perfil.json`](perfil.json) aquí mismo, con el lápiz, y guarda. La página se
 rehace sola en unos minutos.
 
+## El correo diario
+
+Cada mañana, el resumen de lo que cierra pronto y lo nuevo se publica como comentario
+en el issue *Ofertas del día para ti*, y GitHub lo manda por correo al dueño del
+repositorio. Para apagarlo, pon `"correo_diario": false` en `perfil.json`.
+
 ## Actualizar sin esperar a mañana
 
 En [Actions → Radar Minero](../../actions/workflows/radar.yml), pulsa **Run workflow**.
