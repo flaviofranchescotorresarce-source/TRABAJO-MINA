@@ -11,8 +11,10 @@ EL PUNTAJE
 Cada oferta recibe una nota de 0 a 100 comparandola con perfil.json:
 
   + el cargo coincide con lo que buscas       (hasta 45 puntos)
+  + es de la misma area con otro titulo       (26)
   + palabras del rubro que dominas            (hasta 15)
-  + esta en una region que prefieres          (10)
+  + esta en una region que prefieres,
+    o es remoto y se hace desde cualquiera    (10)
   + es portal oficial de la empresa           (8)
   + tiene fecha de cierre confirmada          (4)
   + cierra pronto                             (hasta 12)
@@ -23,19 +25,58 @@ tarjeta muestra debajo por que saco esa nota. Si algo aparece donde no debe,
 la explicacion te dice exactamente que regla lo puso ahi.
 
 
+"Misma area" cubre los nombres que cada empresa le da al mismo trabajo: si
+buscas "analista de planillas" tambien suben "asistente de nominas" y "analista
+de remuneraciones". La lista completa esta en AREAS, dentro de agente.py.
+
+
 COMO AJUSTARLO
 --------------
 Abre perfil.json con el Bloc de notas. Es el archivo mas util de la carpeta:
 mientras mejor describas tu experiencia, mejor ordena.
 
-  cargos_que_busco         los puestos que si te sirven
+  cargos_que_busco         los puestos que si te sirven (tambien se buscan
+                           uno por uno en Computrabajo, Bumeran y LinkedIn)
   palabras_clave_extra     terminos de tu rubro (campamento, planilla...)
   cargos_que_no_me_sirven  lo que quieres al fondo (soldador, conductor...)
   regiones_preferidas      donde puedes o quieres trabajar
   solo_con_fecha_de_cierre ponlo en true si no te interesan las sin plazo
+  incluir_remotos_de_otros_rubros
+                           trae tambien trabajos remotos o hibridos de tu area
+                           en empresas que no son del sector. Salen solo en la
+                           pestana "Remoto o hibrido". Ponlo en false si sobran
 
 Guarda el archivo y ejecuta "Actualizar ofertas.bat". El cambio se ve al
 recargar la pagina con F5.
+
+
+DE DONDE SALEN
+--------------
+  Computrabajo      todas las paginas que sigan trayendo avisos del sector
+  Bumeran           el area Mineria, Petroleo y Gas completa
+  LinkedIn          ultimos 30 dias
+  Empleos Mineria   portal dedicado solo al sector
+  Portales oficiales  Buenaventura, Antamina, Cerro Verde, Southern, Chinalco,
+                    Poderosa, Horizonte, Pan American, La Arena, Lumina, Aenza,
+                    Luz del Sur, Tecsur y otros
+  PeruTrabajos y El Paisano   convocatorias del Estado y algunas privadas
+
+La primera descarga es la mas lenta. Las siguientes solo abren los avisos
+nuevos, porque recuerda los que ya leyo.
+
+
+LO MEJOR DEL DIA
+----------------
+destacadas.py abre los avisos de tu area y muestra los que cierran pronto, los
+nuevos y los que mejor encajan, y cuenta que requisitos se repiten mas. Lo usa
+el correo diario. Tambien puedes ejecutarlo tu: python destacadas.py
+
+
+SI UN PORTAL NO RESPONDE
+------------------------
+Sus ofertas de los ultimos 7 dias se conservan y la pagina te avisa cual fallo,
+o cual dejo de publicar avisos nuevos. El motivo queda anotado al final de la
+linea del dia en bitacora.txt.
 
 
 UNA ADVERTENCIA SOBRE EL PUNTAJE
